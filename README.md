@@ -2,6 +2,8 @@
 
 A 34-round iterative AI product development log — building **Clarity**, an AI-powered decision journaling app, using Claude Code. Every round ships a real feature with before/after notes.
 
+**Live:** http://101.47.159.90/ | Landing: http://101.47.159.90/landing
+
 ## What is this?
 
 Each `round_NNN_*.md` file is one development round:
@@ -22,16 +24,17 @@ The `clarity-app/` folder is the actual app code, evolved across all 34 rounds.
 
 ## App Stack
 
-- **clarity-app/** — main app (Nuxt/Vue or similar)
+- **clarity-app/** — FastAPI + SQLite + Gemini 2.5 Flash (streaming)
 - **clarity-landing/** — marketing page
 - **clarity-openclaw-integration/** — OpenClaw (Claude Code) agent integration
+- Deployed on Volcengine ECS (Jakarta) — nginx → uvicorn :8765
 
-## Run the App
+## Run Locally
 
 ```bash
 cd clarity-app
-npm install
-npm run dev
+pip install fastapi uvicorn google-genai
+uvicorn app:app --port 8765
 ```
 
 ## Lessons
