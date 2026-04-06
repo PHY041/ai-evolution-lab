@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clarity — The thinking partner you always wanted</title>
+<meta name="description" content="Not another AI assistant. Clarity helps you think through decisions before you make them — with structure, not just answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset + Variables ─────────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fafaf8;
+  --surface:#fff;
+  --text:#0f0f0d;
+  --sub:#5a5a52;
+  --muted:#a0a098;
+  --border:#e8e8e4;
+  --accent:#2563eb;
+  --accent-dim:#1d4ed8;
+  --accent-bg:#eff6ff;
+  --accent-border:#bfdbfe;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --max:1120px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ─── Utility ───────────────────────────────────────────────────────── */
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans);cursor:pointer;border:none;outline:none}
+
+/* ─── Nav ───────────────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:9px}
+.nav-diamond{width:26px;height:26px;background:var(--text);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.nav-diamond svg{width:12px;height:12px;fill:#fff}
+.nav-name{font-family:var(--serif);font-size:18px;letter-spacing:-.2px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;color:var(--sub);transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--text);color:#fff;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:500;transition:background .15s,transform .1s}
+.nav-cta:hover{background:#222;transform:translateY(-1px)}
+.nav-cta:active{transform:translateY(0)}
+
+/* ─── Hero ──────────────────────────────────────────────────────────── */
+.hero{padding:100px 0 80px;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:36px}
+.hero-eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:var(--serif);font-size:clamp(44px,6vw,76px);line-height:1.08;letter-spacing:-.02em;color:var(--text);max-width:820px;margin:0 auto 10px}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:var(--sub);max-width:540px;margin:0 auto 48px;font-weight:300;line-height:1.65}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:72px}
+.btn-primary{background:var(--text);color:#fff;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:500;transition:background .15s,transform .12s,box-shadow .15s;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.btn-primary:hover{background:#111;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:transparent;color:var(--sub);padding:13px 24px;border-radius:10px;font-size:15px;border:1px solid var(--border);transition:border-color .15s,color .15s,transform .12s}
+.btn-ghost:hover{border-color:var(--text);color:var(--text);transform:translateY(-1px)}
+.hero-trust{font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.trust-dot{width:4px;height:4px;border-radius:50%;background:var(--border);display:inline-block}
+
+/* ─── UI Preview ────────────────────────────────────────────────────── */
+.ui-preview{max-width:860px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 40px rgba(0,0,0,.09),0 2px 8px rgba(0,0,0,.06);background:var(--surface)}
+.preview-bar{background:#f4f4f1;border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:8px}
+.dot-r{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.dot-y{width:10px;height:10px;border-radius:50%;background:#ffbd2e}
+.dot-g{width:10px;height:10px;border-radius:50%;background:#28c840}
+.preview-url{flex:1;background:#fff;border:1px solid var(--border);border-radius:5px;padding:4px 12px;font-size:11px;color:var(--muted);text-align:center;max-width:280px;margin:0 auto}
+.preview-body{display:grid;grid-template-columns:200px 1fr 220px;height:320px}
+.preview-sidebar{background:#fafaf8;border-right:1px solid var(--border);padding:12px 10px}
+.ps-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:4px 8px;margin-bottom:6px}
+.ps-item{padding:8px 10px;border-radius:6px;margin-bottom:2px;font-size:11px;line-height:1.4;color:var(--sub)}
+.ps-item.active{background:var(--accent-bg);color:var(--accent);font-weight:500}
+.preview-chat{display:flex;flex-direction:column;padding:20px}
+.pc-user{background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:11.5px;line-height:1.5;color:var(--text)}
+.pc-ai{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:11px;line-height:1.7;color:var(--sub);flex:1}
+.pc-ai-line{margin-bottom:6px}
+.pc-ai-line strong{color:var(--text);font-size:10px;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.preview-map{border-left:1px solid var(--border);padding:14px;background:var(--surface);overflow:hidden}
+.pm-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:10px}
+.pm-block{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.pm-block:last-child{border-bottom:none}
+.pm-block-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.pm-block-text{font-size:10px;line-height:1.5;color:var(--sub)}
+.lbl-red{color:#dc2626}.lbl-amber{color:#d97706}.lbl-blue{color:var(--accent)}.lbl-green{color:#16a34a}
+.pm-move{background:var(--text);color:#fff;padding:8px 10px;border-radius:6px;font-size:10px;line-height:1.4}
+
+/* ─── Section base ──────────────────────────────────────────────────── */
+section{padding:100px 0}
+.section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin-bottom:14px}
+.section-title{font-family:var(--serif);font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-.02em;margin-bottom:18px}
+.section-sub{font-size:17px;color:var(--sub);font-weight:300;line-height:1.65;max-width:520px}
+
+/* ─── Divider ───────────────────────────────────────────────────────── */
+.divider{height:1px;background:var(--border);max-width:var(--max);margin:0 auto}
+
+/* ─── Why ───────────────────────────────────────────────────────────── */
+.why{background:var(--surface)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:60px}
+.why-card{background:var(--surface);padding:40px 36px}
+.why-vs{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.why-vs::before{content:'vs.';font-family:var(--serif);font-style:italic;font-size:14px;color:var(--border);font-weight:400;letter-spacing:0}
+.why-rival{font-size:22px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.why-problem{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.why-solution{font-size:15px;color:var(--text);line-height:1.6;font-weight:400}
+.why-solution strong{color:var(--accent)}
+
+/* ─── How it works ──────────────────────────────────────────────────── */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px}
+.how-step{position:relative;padding-left:48px}
+.how-number{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:8px;background:var(--text);color:#fff;font-family:var(--serif);font-size:15px;display:flex;align-items:center;justify-content:center}
+.how-step-title{font-size:18px;font-weight:600;margin-bottom:8px;letter-spacing:-.2px}
+.how-step-text{font-size:15px;color:var(--sub);line-height:1.65;font-weight:300}
+.how-connector{display:none}
+
+/* ─── Pricing ───────────────────────────────────────────────────────── */
+.pricing{background:var(--surface)}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:720px;margin:60px auto 0}
+.pricing-card{border:1px solid var(--border);border-radius:14px;padding:36px;position:relative;transition:border-color .2s,box-shadow .2s}
+.pricing-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 32px rgba(37,99,235,.1)}
+.pricing-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:20px;letter-spacing:.3px;white-space:nowrap}
+.pricing-tier{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:12px}
+.pricing-price{font-family:var(--serif);font-size:48px;line-height:1;letter-spacing:-.02em;margin-bottom:4px}
+.pricing-price sub{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--muted);vertical-align:bottom;line-height:2.5}
+.pricing-period{font-size:13px;color:var(--muted);margin-bottom:28px}
+.pricing-features{list-style:none;margin-bottom:32px}
+.pricing-features li{font-size:14px;color:var(--sub);padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;line-height:1.5}
+.pricing-features li:last-child{border-bottom:none}
+.feat-check{width:16px;height:16px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-check svg{width:8px;height:8px;stroke:var(--accent);fill:none;stroke-width:2.5}
+.feat-dash{width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--border)}
+.btn-pricing{width:100%;padding:12px;border-radius:9px;font-size:14px;font-weight:500;transition:background .15s,border-color .15s,transform .1s}
+.btn-pricing:hover{transform:translateY(-1px)}
+.btn-pricing.primary{background:var(--text);color:#fff}
+.btn-pricing.primary:hover{background:#111}
+.btn-pricing.outline{background:transparent;color:var(--sub);border:1px solid var(--border)}
+.btn-pricing.outline:hover{border-color:var(--text);color:var(--text)}
+
+/* ─── Testimonial ───────────────────────────────────────────────────── */
+.testimonial-section{text-align:center;padding:80px 0}
+blockquote{font-family:var(--serif);font-size:clamp(22px,3vw,34px);line-height:1.35;letter-spacing:-.01em;max-width:700px;margin:0 auto 24px;color:var(--text)}
+blockquote em{color:var(--accent);font-style:italic}
+.quote-attr{font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:10px}
+.quote-avatar{width:32px;height:32px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--sub)}
+.quote-name{font-weight:500;color:var(--sub)}
+
+/* ─── Final CTA ─────────────────────────────────────────────────────── */
+.final-cta{background:var(--text);color:#fff;text-align:center;padding:100px 24px}
+.final-cta h2{font-family:var(--serif);font-size:clamp(36px,5vw,60px);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px;color:#fff}
+.final-cta h2 em{font-style:italic;color:rgba(255,255,255,.5)}
+.final-cta p{font-size:17px;color:rgba(255,255,255,.55);margin-bottom:44px;font-weight:300}
+.btn-final{background:#fff;color:var(--text);padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;transition:transform .12s,box-shadow .15s;box-shadow:0 2px 12px rgba(255,255,255,.15)}
+.btn-final:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,255,255,.2)}
+.btn-final-note{font-size:13px;color:rgba(255,255,255,.35);margin-top:16px}
+
+/* ─── Footer ────────────────────────────────────────────────────────── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 24px}
+.footer-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:var(--serif);font-size:15px;color:var(--sub)}
+.footer-copy{font-size:12px;color:var(--muted)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:var(--muted);transition:color .15s}
+.footer-links a:hover{color:var(--text)}
+
+/* ─── Scroll animations ─────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .preview-body{grid-template-columns:1fr;height:auto}
+  .preview-sidebar,.preview-map{display:none}
+  .why-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr;gap:32px}
+  .pricing-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .footer-links{display:none}
+}
+@media(max-width:640px){
+  nav{padding:0 16px}
+  section{padding:72px 0}
+  .hero{padding:72px 0 60px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── Nav ───────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-diamond">
+        <svg viewBox="0 0 12 12"><polygon points="6,1 11,6 6,11 1,6"/></svg>
+      </div>
+      <span class="nav-name">Clarity</span>
+    </div>
+    <div class="nav-links">
+      <a href="#why">Why Clarity</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a href="http://localhost:8765" class="nav-cta">Try for free →</a>
+  </div>
+</nav>
+
+<!-- ── Hero ──────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      AI thinking partner — not another assistant
+    </div>
+    <h1>Think before<br>you <em>decide.</em></h1>
+    <p class="hero-sub">Every important decision deserves structured thinking. Clarity asks the questions your advisors would — at 2am, on a Sunday, for $20 a month.</p>
+    <div class="hero-actions">
+      <a href="http://localhost:8765" class="btn-primary">Start thinking for free</a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+
+    <!-- UI Preview -->
+    <div class="ui-preview reveal">
+      <div class="preview-bar">
+        <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
+        <div class="preview-url">clarity.app · localhost:8765</div>
+      </div>
+      <div class="preview-body">
+        <div class="preview-sidebar">
+          <div class="ps-label">Sessions</div>
+          <div class="ps-item active">Should I raise a seed round now or…</div>
+          <div class="ps-item">Firing my first employee</div>
+          <div class="ps-item">Pivot vs. double down on…</div>
+          <div class="ps-item">Offer from BigCo vs. startup</div>
+        </div>
+        <div class="preview-chat">
+          <div class="pc-user">Should I raise a seed round now or wait until I have more traction?</div>
+          <div class="pc-ai">
+            <div class="pc-ai-line"><strong>Core Tension</strong></div>
+            <div class="pc-ai-line" style="margin-bottom:10px">Wanting to move fast vs. fearing dilution before you've proven the model.</div>
+            <div class="pc-ai-line"><strong>Hidden Assumption</strong></div>
+            <div class="pc-ai-line" style="margin-bottom:10px">That investors care about the same signals you think they care about.</div>
+            <div class="pc-ai-line"><strong>Key Question</strong></div>
+            <div class="pc-ai-line" style="color:#2563eb;font-weight:500">What would you do with the capital that you genuinely cannot do without it?</div>
+          </div>
+        </div>
+        <div class="preview-map">
+          <div class="pm-label">Thinking Map</div>
+          <div class="pm-block">
+            <div class="pm-block-label lbl-red">Core Tension</div>
+            <div class="pm-block-text">Speed vs. dilution risk before PMF proof</div>
+          </div>
+          <div class="pm-block">
+            <div class="pm-block-label lbl-amber">Hidden Assumption</div>
+            <div class="pm-block-text">Investors weigh same signals as founder</div>
+          </div>
+          <div class="pm-block">
+            <div class="pm-block-label lbl-blue">Key Question</div>
+            <div class="pm-block-text" style="color:#2563eb;font-weight:500">What requires capital you don't have?</div>
+          </div>
+          <div class="pm-move">Talk to 3 investors with zero intent to close. Notice what they ask.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-trust" style="margin-top:20px">
+      <span>No credit card required</span>
+      <span class="trust-dot"></span>
+      <span>5 free sessions daily</span>
+      <span class="trust-dot"></span>
+      <span>Cancel anytime</span>
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Why ───────────────────────────────────────────────────────────── -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Why Clarity</div>
+      <h2 class="section-title">You already have tools.<br>You're missing <em>thinking.</em></h2>
+      <p class="section-sub">Every tool you use was built to help you execute. None of them were built to help you think before you do.</p>
+    </div>
+    <div class="why-grid reveal" style="margin-top:60px">
+      <div class="why-card">
+        <div class="why-vs"></div>
+        <div class="why-rival">ChatGPT</div>
+        <div class="why-problem">Gives you answers to questions you ask. But the problem is rarely the question you're asking — it's the question you don't know to ask.</div>
+        <div class="why-solution">Clarity <strong>asks you questions.</strong> It doesn't answer your question — it surfaces the one underneath it.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-vs"></div>
+        <div class="why-rival">Notion / Notes</div>
+        <div class="why-problem">Great for capturing what you already know. But thinking isn't capturing — it's discovering. A blank page doesn't push back.</div>
+        <div class="why-solution">Clarity <strong>pushes back.</strong> It spots the hidden assumption you're making and names the thing you've been avoiding.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-vs"></div>
+        <div class="why-rival">Executive coach</div>
+        <div class="why-problem">Exceptional when available — $300/hr, 2 weeks to schedule, 50 minutes for a problem that arrived at midnight on a Sunday.</div>
+        <div class="why-solution">Clarity is <strong>available at 2am,</strong> costs $20 a month, and has been briefed on your entire decision history.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── How ───────────────────────────────────────────────────────────── -->
+<section id="how">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Three steps to<br>thinking clearly.</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step reveal reveal-delay-1">
+        <div class="how-number">1</div>
+        <h3 class="how-step-title">Describe what's in your head</h3>
+        <p class="how-step-text">No structure required. Just write what you're wrestling with — a decision, a situation, a tension you can't resolve. The messier the better.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-2">
+        <div class="how-number">2</div>
+        <h3 class="how-step-title">Clarity maps your thinking</h3>
+        <p class="how-step-text">It identifies the core tension, surfaces the hidden assumption you're making, and asks the one question that would unlock the most clarity if answered.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-3">
+        <div class="how-number">3</div>
+        <h3 class="how-step-title">Dig deeper, session by session</h3>
+        <p class="how-step-text">Each conversation is saved. Return to in-progress thinking. Export your Thinking Map to share. Build a history of decisions you've thought through properly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Testimonial ───────────────────────────────────────────────────── -->
+<section class="testimonial-section">
+  <div class="container">
+    <blockquote class="reveal">"I spent three months <em>thinking I knew</em> what my startup's problem was. One session with Clarity and I found the assumption I'd been making for a year."</blockquote>
+    <div class="quote-attr reveal">
+      <div class="quote-avatar">S</div>
+      <span class="quote-name">Sarah K.</span>
+      <span style="color:var(--border)">·</span>
+      <span style="color:var(--muted)">Founder, Series A SaaS</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Pricing ───────────────────────────────────────────────────────── -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Less than one hour<br>of coaching. Forever.</h2>
+    </div>
+    <div class="pricing-grid reveal">
+      <!-- Free -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Free</div>
+        <div class="pricing-price">$0</div>
+        <div class="pricing-period">forever</div>
+        <ul class="pricing-features">
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>5 sessions per day</li>
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Full Socratic protocol</li>
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Thinking Map</li>
+          <li><div class="feat-dash">—</div><span style="color:var(--muted)">Session history</span></li>
+          <li><div class="feat-dash">—</div><span style="color:var(--muted)">Export to Markdown</span></li>
+        </ul>
+        <a href="http://localhost:8765"><button class="btn-pricing outline">Start for free</button></a>
+      </div>
+      <!-- Pro -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most popular</div>
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-price">$20<sub>/mo</sub></div>
+        <div class="pricing-period">billed monthly · cancel anytime</div>
+        <ul class="pricing-features">
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Unlimited sessions</li>
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Full Socratic protocol</li>
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Thinking Map</li>
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Full session history</li>
+          <li><div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></div>Export to Markdown</li>
+        </ul>
+        <a href="http://localhost:8765"><button class="btn-pricing primary">Get started →</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Final CTA ─────────────────────────────────────────────────────── -->
+<div class="final-cta">
+  <div class="container">
+    <h2>Stop deciding on<br><em>instinct alone.</em></h2>
+    <p>The next important decision you face deserves more than a gut feeling.</p>
+    <a href="http://localhost:8765"><button class="btn-final">Start your first session →</button></a>
+    <p class="btn-final-note">Free · No credit card · Takes 30 seconds</p>
+  </div>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Clarity</span>
+    <span class="footer-copy">© 2026 Clarity. AI Evolution Lab Round 2.</span>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="http://localhost:8765">App</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Trigger hero items immediately
+setTimeout(() => {
+  document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+}, 100);
+</script>
+</body>
+</html>
