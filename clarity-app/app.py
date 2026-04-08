@@ -25,10 +25,7 @@ import uvicorn
 # ── Config ─────────────────────────────────────────────────────────────────
 PORT = 8765
 DB_PATH = os.path.join(os.path.dirname(__file__), "clarity.db")
-GEMINI_API_KEY = os.environ.get(
-    "GOOGLE_GENAI_API_KEY",
-    "AIzaSyCNhz_Gg-6zVIAKGVi2DFa3mibnzBiiyu8"
-)
+GEMINI_API_KEY = os.environ.get("GOOGLE_GENAI_API_KEY", "")
 GEMINI_MODEL = "gemini-2.5-flash"
 FOLLOWUP_DAYS = 30
 FREE_DAILY_LIMIT = 5
